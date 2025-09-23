@@ -1,20 +1,59 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
-</head>
-<body style="color: blue;">
-    <?php
-        $Dosen = [
-            'nama' => 'Elok Nur Hamdana',
-            'domisili' => 'Malang',
-            'jenis_kelamin' => 'Perempuan' ];
+<?php
+    $menu = [
+        [
+            "nama" => "Beranda"
+        ],
+        [
+            "nama" => "Berita",
+            "subMenu" => [
+                [
+                    "nama" => "Wisata",
+                    "subMenu" => [
+                        [
+                            "nama" => "Pantai"
+                        ],
+                        [
+                            "nama" => "Gunung"
+                        ]
+                    ]
+                ],
+                [
+                    "nama" => "Kuliner"
+                ],
+                [
+                    "nama" => "Hiburan"
+                ]
+            ]
+        ],
+        [
+            "nama" => "Tentang"
+        ],
+        [
+            "nama" => "Kontak"
+        ],
+    ];
 
-        echo "Nama : {$Dosen ['nama']} <br>";
-        echo "Domisili : {$Dosen ['domisili']} <br>";
-        echo "Jenis Kelamin : {$Dosen ['jenis_kelamin']} <br>";
-    ?>
-</body>
-</html>
+    function tampilkanMenuBertingkat (array $menu) {
+        echo "<ul>";
+        foreach ($menu as $key => $item) {
+            echo "<li>{$item['nama']}</li>";
+            if (isset($item['subMenu'])) {
+                echo "<ul>";
+                foreach ($item['subMenu'] as $key => $subItem) {
+                    echo "<li>{$subItem['nama']}</li>";
+                    if(isset($subItem['subMenu'])) {
+                        echo "<ul>";
+                        foreach ($subItem['subMenu'] as $key => $subSubItem) {
+                            echo "<li>{$subSubItem['nama']}</li>";
+                        }
+                        echo "</ul>";
+                    }
+                }
+                echo "</ul>";
+            }
+        }
+        echo "</ul>";
+    }
+
+    tampilkanMenuBertingkat($menu);
+?>
