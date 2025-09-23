@@ -1,26 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
 </head>
 <body>
     <?php
-        $listDosen = [
-            'Elok nur Hamdana','Unggul Pamenang','Bagas Nugraha'
-        ];
-        foreach ($listDosen as $dosen) {
-            echo $dosen;
-            echo "<br>";
-        }
-        echo "<h1>List Dosen</h1>";
-        echo $listDosen[0];
-        echo "<br>";
-        echo $listDosen[1];
-        echo "<br>";        
-        echo $listDosen[2]; 
-        
+        $Dosen = [
+            'nama' => 'Elok Nur Hamdana',
+            'domisili' => 'Malang',
+            'jenis_kelamin' => 'Perempuan' ];
+
+        echo "Nama : {$Dosen ['nama']} <br>";
+        echo "Domisili : {$Dosen ['domisili']} <br>";
+        echo "Jenis Kelamin : {$Dosen ['jenis_kelamin']} <br>";
     ?>
 </body>
 </html>
