@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title></title>
 </head>
-<body>
+<body style="color: blue;">
     <?php
         $Dosen = [
             'nama' => 'Elok Nur Hamdana',
